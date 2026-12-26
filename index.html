@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bilgehan – Portfolyo</title>
-<link rel="icon" type="image/png" href="data:image/png;base64,[BASE64_FAVICON]">
+<title>Yağız – Portfolyo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +30,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 .or { color: var(--accent); }
 
@@ -42,8 +41,12 @@ nav {
   border: 1px solid var(--line); border-radius: 99px;
   background: rgba(14, 14, 16, 0.85); backdrop-filter: blur(12px);
 }
-nav .logo { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; margin-right: 4px; flex: none; }
-nav .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+nav .brand {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; margin-right: 4px;
+  background: var(--ink); color: var(--bg);
+  font: 700 13px var(--mono); flex: none;
+}
 nav a.l { padding: 6px 12px; border-radius: 99px; font-size: 13px; color: var(--mute); transition: color .2s, background .2s; white-space: nowrap; }
 nav a.l:hover, nav a.l.on { color: var(--ink); }
 nav a.l.on { background: #ffffff14; }
@@ -68,28 +71,28 @@ nav a.l.on { background: #ffffff14; }
   background: linear-gradient(90deg, var(--accent), var(--accent)) 0 0 / var(--p, 0%) 100% no-repeat;
 }
 
-/* Giriş (Hero) */
-#home { padding: 130px 0 80px; border-bottom: 1px solid var(--line); }
-.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
-.hi { color: var(--mute); font-size: 14px; margin: 0 0 8px; }
-.name { font-size: clamp(44px, 7vw, 76px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
-.role { font-size: clamp(18px, 2.2vw, 22px); font-weight: 500; color: var(--accent); margin: 12px 0 18px; line-height: 1.35; }
-.lede { color: #b5b5ba; max-width: 48ch; margin: 0 0 28px; }
+/* Giriş (Hero) - Görselsiz Dengeli Yerleşim */
+#home { padding: 140px 0 92px; border-bottom: 1px solid var(--line); }
+.hero-inner { max-width: 720px; }
+.hi { color: var(--mute); font-size: 14px; margin: 0 0 10px; }
+.name { font-size: clamp(50px, 9vw, 92px); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; margin: 0; }
+.role { font-size: clamp(20px, 2.8vw, 26px); font-weight: 500; color: var(--accent); margin: 14px 0 20px; line-height: 1.35; }
+.lede { color: #b5b5ba; max-width: 54ch; margin: 0 0 30px; font-size: 16px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 11px 20px; border-radius: 8px;
+  padding: 12px 22px; border-radius: 8px;
   background: var(--ink); color: var(--bg);
   font: 600 13px var(--body); transition: opacity .2s, transform .2s; cursor: pointer;
 }
 .btn:hover { opacity: .9; transform: translateY(-1px); }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .btn.ghost:hover { border-color: var(--mute); }
-.loc { margin-top: 24px; color: var(--mute); }
-.person {
-  width: 100%; max-width: 340px; justify-self: end;
-  border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface);
+.hero-meta {
+  margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 28px; color: var(--mute);
 }
-.person img { width: 100%; height: auto; display: block; object-fit: cover; }
+.hero-meta span strong { display: block; color: var(--ink); font-size: 14px; font-family: var(--body); font-weight: 600; text-transform: none; letter-spacing: 0; margin-bottom: 2px; }
 
 /* Bölümler */
 section.s { padding: 88px 0; border-bottom: 1px solid var(--line); }
@@ -143,9 +146,9 @@ h2.disp { font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.1;
 
 /* Mobil */
 @media (max-width: 820px) {
-  .hero-grid, .proj, .grid2, .pr { grid-template-columns: 1fr; }
-  .person { justify-self: start; max-width: 240px; order: -1; }
+  .proj, .grid2, .pr { grid-template-columns: 1fr; }
   #lang { top: 64px; }
+  #home { padding-top: 132px; }
   nav { max-width: calc(100vw - 16px); }
   nav a.l { padding: 6px 8px; font-size: 12px; }
 }
@@ -155,7 +158,7 @@ h2.disp { font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.1;
 <div id="pg"></div>
 
 <nav aria-label="Ana menü">
-  <a class="logo" href="#home" aria-label="Ana sayfa"><img src="data:image/jpeg;base64,[BASE64_LOGO]" alt="Bilgehan" width="30" height="30"></a>
+  <a class="brand" href="#home" aria-label="Ana sayfa">Y</a>
   <a class="l on" href="#home">Ana sayfa</a>
   <a class="l" href="#services">Hizmetler</a>
   <a class="l" href="#work">Projeler</a>
@@ -170,17 +173,22 @@ h2.disp { font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.1;
 </div>
 
 <section id="home">
-  <div class="wrap hero-grid">
-    <div>
+  <div class="wrap">
+    <div class="hero-inner">
       <p class="hi">Merhaba, ben</p>
-      <h1 class="name">Bilgehan<span class="or">.</span></h1>
-      <p class="role">Teknik servis, tamir<br>&amp; yazılım geliştirme</p>
+      <h1 class="name">Yağız<span class="or">.</span></h1>
+      <p class="role">Teknik servis, tamir &amp; yazılım geliştirme</p>
       <p class="lede">Teknik servis, tamir, onarım ve bakım alanlarında çalışıyorum. Aynı zamanda yazılım geliştiriyorum; projelerimi GitHub’da paylaşıyorum.</p>
-      <a class="btn" href="#work">Projelerime bak ↗</a>
-      <p class="mono loc">Teknik servis · Tamir · Onarım · Bakım</p>
-    </div>
-    <div class="person">
-      <img src="data:image/webp;base64,[BASE64_PORTRE]" alt="Bilgehan">
+      <div class="hero-actions">
+        <a class="btn" href="#work">Projelerime bak ↗</a>
+        <a class="btn ghost" href="#contact">İletişime geç</a>
+      </div>
+      <div class="hero-meta mono">
+        <span><strong>Servis</strong>Teknik servis</span>
+        <span><strong>Tamir</strong>Tamir &amp; onarım</span>
+        <span><strong>Bakım</strong>Periyodik bakım</span>
+        <span><strong>Yazılım</strong>GitHub’da açık</span>
+      </div>
     </div>
   </div>
 </section>
@@ -222,7 +230,7 @@ h2.disp { font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.1;
     <span class="mono eyebrow">Hakkımda</span>
     <h2 class="disp">Sadece tamir değil. <span class="or">Kalıcı çözüm.</span></h2>
     <div class="grid2">
-      <p style="max-width:52ch;color:#b5b5ba;margin:0">Ben Bilgehan. Teknik servis, tamir, onarım ve bakım alanlarında çalışıyorum; yazılım geliştirmeyi de işime katıyorum. Bir işi bitmiş saymam için sorunun kökünün bulunması, çözümün test edilmesi ve tekrar etmeyecek şekilde bakımının planlanması gerekir.</p>
+      <p style="max-width:52ch;color:#b5b5ba;margin:0">Ben Yağız. Teknik servis, tamir, onarım ve bakım alanlarında çalışıyorum; yazılım geliştirmeyi de işime katıyorum. Bir işi bitmiş saymam için sorunun kökünün bulunması, çözümün test edilmesi ve tekrar etmeyecek şekilde bakımının planlanması gerekir.</p>
       <dl class="skills">
         <dt>Servis</dt><dd>Teknik servis, arıza tespiti</dd>
         <dt>Tamir</dt><dd>Tamir ve onarım</dd>
@@ -238,7 +246,7 @@ h2.disp { font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.1;
         <li><div><strong>Teslimden önce test</strong><span>Çalıştığını gördükten sonra teslim ederim.</span></div></li>
         <li><div><strong>Bakımı planla</strong><span>Aynı arızanın tekrar etmesini önlerim.</span></div></li>
       </ol>
-      <div class="quote"><p>Arızayı gider. Sonra tekrar etmesin diye bakımını planla.</p><small>— Bilgehan</small></div>
+      <div class="quote"><p>Arızayı gider. Sonra tekrar etmesin diye bakımını planla.</p><small>— Yağız</small></div>
     </div>
   </div>
 </section>
@@ -260,7 +268,7 @@ h2.disp { font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.1;
 
 <footer class="foot mono">
   <div class="wrap">
-    <span>© 2026 Bilgehan · <span>Tüm hakları saklıdır.</span></span>
+    <span>© 2026 Yağız · <span>Tüm hakları saklıdır.</span></span>
     <a href="https://vercel.com" target="_blank" rel="noopener">Vercel tarafından desteklenmektedir</a>
   </div>
 </footer>
@@ -319,7 +327,7 @@ h2.disp { font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.1;
 
 /* 3. Dil Desteği (TR / EN / ZH) */
 (function(){
-  var D={"Bilgehan – Portfolyo": ["Bilgehan – Portfolio", "Bilgehan – 作品集"], "Ana sayfa": ["Home", "首页"], "Hizmetler": ["Services", "服务"], "Projeler": ["Projects", "项目"], "Hakkımda": ["About", "关于我"], "İletişim": ["Contact", "联系"], "Teknik servis": ["Technical service", "技术服务"], "Tamir & onarım": ["Repair & restoration", "维修与修复"], "Periyodik bakım": ["Scheduled maintenance", "定期保养"], "Merhaba, ben": ["Hello, I’m", "你好，我是"], "Teknik servis, tamir": ["Technical service, repair", "技术服务、维修"], "& yazılım geliştirme": ["& software development", "与软件开发"], "Teknik servis, tamir, onarım ve bakım alanlarında çalışıyorum. Aynı zamanda yazılım geliştiriyorum; projelerimi GitHub’da paylaşıyorum.": ["I work in technical service, repair, restoration and maintenance. I also develop software and share my projects on GitHub.", "我从事技术服务、维修、修复和保养工作，同时也开发软件，并在 GitHub 上分享我的项目。"], "Projelerime bak ↗": ["See my projects ↗", "查看我的项目 ↗"], "Teknik servis · Tamir · Onarım · Bakım": ["Technical service · Repair · Restoration · Maintenance", "技术服务 · 维修 · 修复 · 保养"], "Bozulan": ["What’s broken", "坏掉的"], "çalışır": ["works", "重新"], "olur.": ["again.", "运转。"], "Teknik servis, tamir, onarım ve bakım alanlarında hizmet veriyorum. Arızayı bulur, doğru şekilde giderir ve tekrar yaşanmaması için bakımını planlarım.": ["I provide technical service, repair, restoration and maintenance. I find the fault, fix it properly and plan maintenance so it doesn’t happen again.", "我提供技术服务、维修、修复和保养。我会找出故障，正确修复，并规划保养，避免问题再次发生。"], "TS": ["TS", "技"], "TO": ["RR", "修"], "BK": ["MN", "保"], "YZ": ["SW", "软"], "Arıza tespiti ve teşhis": ["Fault detection and diagnosis", "故障检测与诊断"], "Yerinde veya atölyede servis": ["On-site or in-workshop service", "上门或店内服务"], "Yapılan işin açık şekilde raporlanması": ["Clear reporting of the work done", "清晰说明所做的工作"], "Arızalı cihaz ve sistemlerin onarımı": ["Repair of faulty devices and systems", "故障设备和系统的维修"], "Doğru parça ve düzgün işçilik": ["Right parts and proper workmanship", "正确的零件与精细的做工"], "Teslim öncesi çalışma testi": ["Working test before handover", "交付前的运行测试"], "Arıza çıkmadan önce kontrol": ["Checks before faults appear", "故障出现前的检查"], "Düzenli bakım planı": ["A regular maintenance plan", "定期保养计划"], "Cihazın ömrünü uzatan temizlik ve ayar": ["Cleaning and adjustment that extend device life", "延长设备寿命的清洁与调试"], "Yazılım": ["Software", "软件"], "Web ve mobil uygulama geliştirme": ["Web and mobile app development", "网页和移动应用开发"], "İş süreçleri için otomasyon": ["Automation for business processes", "业务流程自动化"], "Projeler GitHub’da açık": ["Projects are open on GitHub", "项目在 GitHub 上公开"], "PROJELER ↓": ["PROJECTS ↓", "项目 ↓"], "Seçilmiş": ["Selected", "精选"], "projeler.": ["projects.", "项目。"], "GitHub’da C# ile geliştirdiğim projelerden seçmeler. Her kartta ne yaptığı ve kodun bağlantısı yer alır.": ["Selected projects I built in C# on GitHub. Each card shows what it does and a link to the code.", "我在 GitHub 上用 C# 开发的部分项目。每张卡片说明项目的功能并附有代码链接。"], "e-Okul not girişi": ["e-School grade entry", "e-Okul 成绩录入"], "Okul notlarını girmek ve takip etmek için masaüstü uygulaması": ["Desktop app for entering and tracking school grades", "用于录入和跟踪学校成绩的桌面应用"], "Butonlu bilgi yarışması": ["Quiz with buttons", "按钮问答比赛"], "Üç soruluk, butonlarla cevaplanan bilgi yarışması": ["A three-question quiz answered with buttons", "通过按钮作答的三题问答"], "Türkçe adam asmaca": ["Hangman in Turkish", "土耳其语猜单词游戏"], "Türkçe kelimelerle, rastgele kelime seçen adam asmaca oyunu": ["Hangman game that picks a random word from Turkish words", "从土耳其语词库中随机选词的猜单词游戏"], "Stok sorgulama otomasyonu": ["Stock inquiry automation", "库存查询自动化"], "Stok bilgisini hızlıca sorgulamak için basit otomasyon": ["Simple automation for quickly looking up stock information", "快速查询库存信息的简易自动化工具"], "Sayısal loto": ["Lottery numbers", "乐透号码"], "Sayısal loto numaraları üreten uygulama": ["App that generates lottery numbers", "生成乐透号码的应用"], "Kronometre": ["Stopwatch", "秒表"], "Başlat, durdur ve sıfırla özellikli kronometre": ["Stopwatch with start, stop and reset", "带开始、停止和重置功能的秒表"], "Sadece tamir değil.": ["Not just repair.", "不只是维修。"], "Kalıcı çözüm.": ["A lasting fix.", "长久的解决方案。"], "Ben Bilgehan. Teknik servis, tamir, onarım ve bakım alanlarında çalışıyorum; yazılım geliştirmeyi de işime katıyorum. Bir işi bitmiş saymam için sorunun kökünün bulunması, çözümün test edilmesi ve tekrar etmeyecek şekilde bakımının planlanması gerekir.": ["I’m Bilgehan. I work in technical service, repair, restoration and maintenance, and I bring software development into my work. A job isn’t done for me until the root cause is found, the fix is tested and maintenance is planned so it doesn’t happen again.", "我是 Bilgehan。我从事技术服务、维修、修复和保养，并把软件开发融入工作。在我看来，只有找到问题根源、测试过修复效果，并规划好保养以防再次发生，这项工作才算完成。"], "Teknik servis, arıza tespiti": ["Technical service, fault detection", "技术服务、故障检测"], "Tamir ve onarım": ["Repair and restoration", "维修与修复"], "Web, mobil, otomasyon": ["Web, mobile, automation", "网页、移动端、自动化"], "GitHub’da açık kaynak": ["Open source on GitHub", "GitHub 开源"], "Önce teşhis": ["Diagnose first", "先诊断"], "Sorunu doğru bulmadan parça değiştirmem.": ["I don’t replace parts before finding the real problem.", "没找准问题之前，我不会更换零件。"], "Doğru parça, düzgün işçilik": ["Right part, proper workmanship", "正确的零件，精细的做工"], "Geçici çözüm yerine kalıcı onarım.": ["A lasting repair instead of a quick patch.", "用长久的修复代替临时的补救。"], "Teslimden önce test": ["Test before handover", "交付前测试"], "Çalıştığını gördükten sonra teslim ederim.": ["I hand it over only after I see it working.", "亲眼看到正常运行后才交付。"], "Bakımı planla": ["Plan the maintenance", "规划保养"], "Aynı arızanın tekrar etmesini önlerim.": ["I keep the same fault from coming back.", "避免同样的故障再次出现。"], "Arızayı gider. Sonra tekrar etmesin diye bakımını planla.": ["Fix the fault. Then plan its maintenance so it doesn’t come back.", "排除故障，然后规划保养，让它不再复发。"], "Servis için yazın": ["Need service? Write to me", "需要服务？请联系我"], "Tüm hakları saklıdır.": ["All rights reserved.", "保留所有权利。"], "Vercel tarafından desteklenmektedir": ["Powered by Vercel", "由 Vercel 提供支持"]};
+  var D={"Yağız – Portfolyo": ["Yağız – Portfolio", "Yağız – 作品集"], "Ana sayfa": ["Home", "首页"], "Hizmetler": ["Services", "服务"], "Projeler": ["Projects", "项目"], "Hakkımda": ["About", "关于我"], "İletişim": ["Contact", "联系"], "Servis": ["Service", "服务"], "Tamir": ["Repair", "维修"], "Bakım": ["Maintenance", "保养"], "Teknik servis": ["Technical service", "技术服务"], "Tamir & onarım": ["Repair & restoration", "维修与修复"], "Periyodik bakım": ["Scheduled maintenance", "定期保养"], "Merhaba, ben": ["Hello, I’m", "你好，我是"], "Teknik servis, tamir & yazılım geliştirme": ["Technical service, repair & software development", "技术服务、维修与软件开发"], "Teknik servis, tamir, onarım ve bakım alanlarında çalışıyorum. Aynı zamanda yazılım geliştiriyorum; projelerimi GitHub’da paylaşıyorum.": ["I work in technical service, repair, restoration and maintenance. I also develop software and share my projects on GitHub.", "我从事技术服务、维修、修复和保养工作，同时也开发软件，并在 GitHub 上分享我的项目。"], "Projelerime bak ↗": ["See my projects ↗", "查看我的项目 ↗"], "İletişime geç": ["Get in touch", "联系我"], "GitHub’da açık": ["Open on GitHub", "GitHub 开源"], "Bozulan": ["What’s broken", "坏掉的"], "çalışır": ["works", "重新"], "olur.": ["again.", "运转。"], "Teknik servis, tamir, onarım ve bakım alanlarında hizmet veriyorum. Arızayı bulur, doğru şekilde giderir ve tekrar yaşanmaması için bakımını planlarım.": ["I provide technical service, repair, restoration and maintenance. I find the fault, fix it properly and plan maintenance so it doesn’t happen again.", "我提供技术服务、维修、修复和保养。我会找出故障，正确修复，并规划保养，避免问题再次发生。"], "TS": ["TS", "技"], "TO": ["RR", "修"], "BK": ["MN", "保"], "YZ": ["SW", "软"], "Arıza tespiti ve teşhis": ["Fault detection and diagnosis", "故障检测与诊断"], "Yerinde veya atölyede servis": ["On-site or in-workshop service", "上门或店内服务"], "Yapılan işin açık şekilde raporlanması": ["Clear reporting of the work done", "清晰说明所做的工作"], "Arızalı cihaz ve sistemlerin onarımı": ["Repair of faulty devices and systems", "故障设备和系统的维修"], "Doğru parça ve düzgün işçilik": ["Right parts and proper workmanship", "正确的零件与精细的做工"], "Teslim öncesi çalışma testi": ["Working test before handover", "交付前的运行测试"], "Arıza çıkmadan önce kontrol": ["Checks before faults appear", "故障出现前的检查"], "Düzenli bakım planı": ["A regular maintenance plan", "定期保养计划"], "Cihazın ömrünü uzatan temizlik ve ayar": ["Cleaning and adjustment that extend device life", "延长设备寿命的清洁与调试"], "Yazılım": ["Software", "软件"], "Web ve mobil uygulama geliştirme": ["Web and mobile app development", "网页和移动应用开发"], "İş süreçleri için otomasyon": ["Automation for business processes", "业务流程自动化"], "Projeler GitHub’da açık": ["Projects are open on GitHub", "项目在 GitHub 上公开"], "PROJELER ↓": ["PROJECTS ↓", "项目 ↓"], "Seçilmiş": ["Selected", "精选"], "projeler.": ["projects.", "项目。"], "GitHub’da C# ile geliştirdiğim projelerden seçmeler. Her kartta ne yaptığı ve kodun bağlantısı yer alır.": ["Selected projects I built in C# on GitHub. Each card shows what it does and a link to the code.", "我在 GitHub 上用 C# 开发的部分项目。每张卡片说明项目的功能并附有代码链接。"], "e-Okul not girişi": ["e-School grade entry", "e-Okul 成绩录入"], "Okul notlarını girmek ve takip etmek için masaüstü uygulaması": ["Desktop app for entering and tracking school grades", "用于录入和跟踪学校成绩的桌面应用"], "Butonlu bilgi yarışması": ["Quiz with buttons", "按钮问答比赛"], "Üç soruluk, butonlarla cevaplanan bilgi yarışması": ["A three-question quiz answered with buttons", "通过按钮作答的三题问答"], "Türkçe adam asmaca": ["Hangman in Turkish", "土耳其语猜单词游戏"], "Türkçe kelimelerle, rastgele kelime seçen adam asmaca oyunu": ["Hangman game that picks a random word from Turkish words", "从土耳其语词库中随机选词的猜单词游戏"], "Stok sorgulama otomasyonu": ["Stock inquiry automation", "库存查询自动化"], "Stok bilgisini hızlıca sorgulamak için basit otomasyon": ["Simple automation for quickly looking up stock information", "快速查询库存信息的简易自动化工具"], "Sayısal loto": ["Lottery numbers", "乐透号码"], "Sayısal loto numaraları üreten uygulama": ["App that generates lottery numbers", "生成乐透号码的应用"], "Kronometre": ["Stopwatch", "秒表"], "Başlat, durdur ve sıfırla özellikli kronometre": ["Stopwatch with start, stop and reset", "带开始、停止和重置功能的秒表"], "Sadece tamir değil.": ["Not just repair.", "不只是维修。"], "Kalıcı çözüm.": ["A lasting fix.", "长久的解决方案。"], "Ben Yağız. Teknik servis, tamir, onarım ve bakım alanlarında çalışıyorum; yazılım geliştirmeyi de işime katıyorum. Bir işi bitmiş saymam için sorunun kökünün bulunması, çözümün test edilmesi ve tekrar etmeyecek şekilde bakımının planlanması gerekir.": ["I’m Yağız. I work in technical service, repair, restoration and maintenance, and I bring software development into my work. A job isn’t done for me until the root cause is found, the fix is tested and maintenance is planned so it doesn’t happen again.", "我是 Yağız。我从事技术服务、维修、修复和保养，并把软件开发融入工作。在我看来，只有找到问题根源、测试过修复效果，并规划好保养以防再次发生，这项工作才算完成。"], "Teknik servis, arıza tespiti": ["Technical service, fault detection", "技术服务、故障检测"], "Tamir ve onarım": ["Repair and restoration", "维修与修复"], "Web, mobil, otomasyon": ["Web, mobile, automation", "网页、移动端、自动化"], "GitHub’da açık kaynak": ["Open source on GitHub", "GitHub 开源"], "Önce teşhis": ["Diagnose first", "先诊断"], "Sorunu doğru bulmadan parça değiştirmem.": ["I don’t replace parts before finding the real problem.", "没找准问题之前，我不会更换零件。"], "Doğru parça, düzgün işçilik": ["Right part, proper workmanship", "正确的零件，精细的做工"], "Geçici çözüm yerine kalıcı onarım.": ["A lasting repair instead of a quick patch.", "用长久的修复代替临时的补救。"], "Teslimden önce test": ["Test before handover", "交付前测试"], "Çalıştığını gördükten sonra teslim ederim.": ["I hand it over only after I see it working.", "亲眼看到正常运行后才交付。"], "Bakımı planla": ["Plan the maintenance", "规划保养"], "Aynı arızanın tekrar etmesini önlerim.": ["I keep the same fault from coming back.", "避免同样的故障再次出现。"], "Arızayı gider. Sonra tekrar etmesin diye bakımını planla.": ["Fix the fault. Then plan its maintenance so it doesn’t come back.", "排除故障，然后规划保养，让它不再复发。"], "Servis için yazın": ["Need service? Write to me", "需要服务？请联系我"], "Tüm hakları saklıdır.": ["All rights reserved.", "保留所有权利。"], "Vercel tarafından desteklenmektedir": ["Powered by Vercel", "由 Vercel 提供支持"]};
   var HL={tr:'tr',en:'en',zh:'zh-CN'};
   var nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;var p=n.parentElement;
